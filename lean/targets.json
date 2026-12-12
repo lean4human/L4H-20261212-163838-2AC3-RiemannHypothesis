@@ -24,6 +24,30 @@
           "value": "形式化明确了猜想涵盖哪些零点。黎曼猜想对素数分布估计中的误差给出精细控制。"
         }
       },
+      "review": {
+        "boundary_cases": "s = 1 由独立前件排除，n = 0 排除 −2，序列之后排除全部负偶整数。冻结命题对复数全域量化。",
+        "correspondence": {
+          "conclusion": "每个非平凡零点的实部等于实数 1/2。按 s = 1/2 + iα 换元，该等式当且仅当 α 为实数。",
+          "correspondence": "冻结 Lean 的全称量词、三个前件与实部等式逐项对应双语冻结稿。它展开了固定 Formal Conjectures 声明所用的 Mathlib RiemannHypothesis。",
+          "definitions": "ζ 是实部大于 1 时 Dirichlet 级数的亚纯延拓，由 Mathlib 的 riemannZeta 表示。邦别里给出 ξ 的零点 α 与 ζ 的非平凡零点 s = 1/2 + iα 的对应。",
+          "hypotheses": "双语稿均要求 ζ(s) = 0，排除极点 s = 1 和所有负偶整数。Lean 使用自然数 n，从 −2(n + 1) 枚举全部负偶整数。",
+          "reviewer": "site-review-iXsJJ4dkSqvbd5_CuKTdHxwwUDV5ZIxhzILwsg84ioA",
+          "scope": "目标覆盖经典黎曼猜想的完整真假。外部解答引用指向经典黎曼猜想声明。固定上游文件中的 Dirichlet L 函数及 Dedekind ζ 函数猜想各有独立声明。",
+          "source_statement": "Wilkins 德文转录本 PDF 第 5 页的零点计数积分之后，黎曼猜测 ξ 的全部零点都是实数。邦别里官方题目说明第 I 节第 1 页给出等价的 ζ 表述。"
+        },
+        "dependencies": "目标文件只导入 Mathlib。声明的正文展开经典黎曼猜想。Formal Conjectures 的声明提供固定对照，阿尔珀格的证明及萨瑟兰的独立结果提供外部解答证据。",
+        "domains": "s 取复数，n 取含 0 的自然数并转换为复数。s.re 及除法等式位于实数域。",
+        "evidence": {
+          "audit_sha256": "b63d6f3bed445d6dab5be6e49373e3163cee9d819a0bb65c603cee2af99b4ebb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "35b94468f5be7594ee86983df6c6ee6d92dfb69463489cc6529bc9a115864299"
+        },
+        "nonvacuity": "邦别里第 III 节给出经有限范围计算验证的非平凡零点。冻结命题同样涵盖任何位于临界线之外的非平凡零点。",
+        "preparer": "site-publication-e37c91488106ef1c9b14889c4aa9154bffb35e5e",
+        "reviewer": "site-review-iXsJJ4dkSqvbd5_CuKTdHxwwUDV5ZIxhzILwsg84ioA",
+        "source_sha256": "310aa3c48706a1cfd462e263d2e70ef424c0c7f6f0ee6fa166d9f0fc977201db",
+        "target_digest": "3cfc4ffd3e0d48dd07d1ef4738585c8ff98c7b1715ba7fd7fa3fccb9c0a9964d"
+      },
       "source": {
         "authors": [
           "Bernhard Riemann"
@@ -34,7 +58,7 @@
         "revision": "e37c91488106ef1c9b14889c4aa9154bffb35e5e",
         "sha256": "310aa3c48706a1cfd462e263d2e70ef424c0c7f6f0ee6fa166d9f0fc977201db"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3cfc4ffd3e0d48dd07d1ef4738585c8ff98c7b1715ba7fd7fa3fccb9c0a9964d"
     }
   }

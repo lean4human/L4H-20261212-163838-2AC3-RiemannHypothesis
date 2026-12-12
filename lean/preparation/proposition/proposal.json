@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Every nontrivial zero $s$ of the Riemann zeta function $\\zeta$ satisfies $\\operatorname{Re}(s)=\\tfrac{1}{2}$.",
+      "id": "en-statement",
+      "lean_fragment": "∀ s : ℂ, riemannZeta s = 0 →\n    (¬ ∃ n : ℕ, s = -2 * ((n : ℂ) + 1)) →\n    s ≠ 1 →\n    s.re = (1 : ℝ) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Riemann zeta function is the meromorphic continuation of $\\sum_{n=1}^{\\infty} n^{-s}$ from $\\operatorname{Re}(s)>1$.",
+      "id": "en-zeta-definition",
+      "lean_fragment": "riemannZeta",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A nontrivial zero is a complex number $s$ with $s\\ne 1$, $\\zeta(s)=0$ and $s\\notin\\{-2,-4,-6,\\ldots\\}$.",
+      "id": "en-nontrivial-zero",
+      "lean_fragment": "∀ s : ℂ, riemannZeta s = 0 →\n    (¬ ∃ n : ℕ, s = -2 * ((n : ℂ) + 1)) →\n    s ≠ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "黎曼 ζ 函数 $\\zeta$ 的每个非平凡零点 $s$ 都满足 $\\operatorname{Re}(s)=\\tfrac{1}{2}$。",
+      "id": "zh-statement",
+      "lean_fragment": "∀ s : ℂ, riemannZeta s = 0 →\n    (¬ ∃ n : ℕ, s = -2 * ((n : ℂ) + 1)) →\n    s ≠ 1 →\n    s.re = (1 : ℝ) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "黎曼 ζ 函数是级数 $\\sum_{n=1}^{\\infty} n^{-s}$ 从半平面 $\\operatorname{Re}(s)>1$ 到复平面的亚纯延拓。",
+      "id": "zh-zeta-definition",
+      "lean_fragment": "riemannZeta",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "非平凡零点是满足 $s\\ne 1$、$\\zeta(s)=0$ 且 $s\\notin\\{-2,-4,-6,\\ldots\\}$ 的复数 $s$。",
+      "id": "zh-nontrivial-zero",
+      "lean_fragment": "∀ s : ℂ, riemannZeta s = 0 →\n    (¬ ∃ n : ℕ, s = -2 * ((n : ℂ) + 1)) →\n    s ≠ 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e37c91488106ef1c9b14889c4aa9154bffb35e5e",
+  "reading": {
+    "en": {
+      "contribution": "A Lean contribution can prove the frozen proposition or establish its negation. A submission reusing the published formal proof should credit its authors and identify the fixed declaration used.",
+      "credit": "Bernhard Riemann proposed the conjecture in 1859. Enrico Bombieri wrote the official Clay problem description. Mathlib and Formal Conjectures supplied the reference formal statement. Levent Alpöge announced the Lean proof developed with Claude on 20 November 2026, and Andrew Sutherland reported independent checks of that release.",
+      "motivation": "The locations of the nontrivial zeros of the Riemann zeta function control the error in estimates of how many primes lie below a given bound.",
+      "statement": "Every nontrivial zero $s$ of the Riemann zeta function $\\zeta$ satisfies $\\operatorname{Re}(s)=\\tfrac{1}{2}$.",
+      "title": "Riemann Hypothesis"
+    },
+    "zh": {
+      "contribution": "可用 Lean 证明冻结命题或证明其否定。复用已公开的形式化证明时，请注明原作者及使用的固定声明。",
+      "credit": "伯恩哈德·黎曼于 1859 年提出猜想，恩里科·邦别里撰写克雷数学研究所的官方题目说明。参考形式化陈述来自 Mathlib 和 Formal Conjectures。莱文特·阿尔珀格于 2026 年 11 月 20 日公布了与 Claude 合作完成的 Lean 证明，安德鲁·萨瑟兰公布了对该版本的独立核验结果。",
+      "motivation": "黎曼 ζ 函数的非平凡零点的位置决定了估计给定界限以下素数个数时可得到怎样的误差界。",
+      "statement": "黎曼 ζ 函数 $\\zeta$ 的每个非平凡零点 $s$ 都满足 $\\operatorname{Re}(s)=\\tfrac{1}{2}$。",
+      "title": "黎曼猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-163838-2AC3-RiemannHypothesis",
+  "review_scope": {
+    "boundary_cases": "s = 1 由独立前件排除，n = 0 排除 −2，序列之后排除全部负偶整数。冻结命题对复数全域量化。",
+    "correspondence": {
+      "conclusion": "每个非平凡零点的实部等于实数 1/2。按 s = 1/2 + iα 换元，该等式当且仅当 α 为实数。",
+      "correspondence": "冻结 Lean 的全称量词、三个前件与实部等式逐项对应双语冻结稿。它展开了固定 Formal Conjectures 声明所用的 Mathlib RiemannHypothesis。",
+      "definitions": "ζ 是实部大于 1 时 Dirichlet 级数的亚纯延拓，由 Mathlib 的 riemannZeta 表示。邦别里给出 ξ 的零点 α 与 ζ 的非平凡零点 s = 1/2 + iα 的对应。",
+      "hypotheses": "双语稿均要求 ζ(s) = 0，排除极点 s = 1 和所有负偶整数。Lean 使用自然数 n，从 −2(n + 1) 枚举全部负偶整数。",
+      "reviewer": "site-review-iXsJJ4dkSqvbd5_CuKTdHxwwUDV5ZIxhzILwsg84ioA",
+      "scope": "目标覆盖经典黎曼猜想的完整真假。外部解答引用指向经典黎曼猜想声明。固定上游文件中的 Dirichlet L 函数及 Dedekind ζ 函数猜想各有独立声明。",
+      "source_statement": "Wilkins 德文转录本 PDF 第 5 页的零点计数积分之后，黎曼猜测 ξ 的全部零点都是实数。邦别里官方题目说明第 I 节第 1 页给出等价的 ζ 表述。"
+    },
+    "dependencies": "目标文件只导入 Mathlib。声明的正文展开经典黎曼猜想。Formal Conjectures 的声明提供固定对照，阿尔珀格的证明及萨瑟兰的独立结果提供外部解答证据。",
+    "domains": "s 取复数，n 取含 0 的自然数并转换为复数。s.re 及除法等式位于实数域。",
+    "nonvacuity": "邦别里第 III 节给出经有限范围计算验证的非平凡零点。冻结命题同样涵盖任何位于临界线之外的非平凡零点。",
+    "preparer": "site-publication-e37c91488106ef1c9b14889c4aa9154bffb35e5e",
+    "reviewer": "site-review-iXsJJ4dkSqvbd5_CuKTdHxwwUDV5ZIxhzILwsg84ioA",
+    "source_sha256": "310aa3c48706a1cfd462e263d2e70ef424c0c7f6f0ee6fa166d9f0fc977201db",
+    "target_digest": "3cfc4ffd3e0d48dd07d1ef4738585c8ff98c7b1715ba7fd7fa3fccb9c0a9964d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bernhard Riemann"
+    ],
+    "locator": "Riemann, November 1859, conjecture that all zeros of the xi function are real, in the paragraph after the zero-counting integral (Wilkins transcription, PDF page 5). Bombieri, official Clay description, Section I, page 1, the paragraph headed “Riemann hypothesis.”",
+    "path": "README.md",
+    "prior_credit": "Bernhard Riemann formulated the conjecture in 1859. Enrico Bombieri wrote the official Clay problem description. Mathlib and the Formal Conjectures authors supplied the reference Lean statement. Levent Alpöge announced the Lean proof developed with Claude on 20 November 2026. Andrew Sutherland published independent checks of that original release.",
+    "revision": "e37c91488106ef1c9b14889c4aa9154bffb35e5e",
+    "sha256": "310aa3c48706a1cfd462e263d2e70ef424c0c7f6f0ee6fa166d9f0fc977201db"
+  },
+  "source_digest": "310aa3c48706a1cfd462e263d2e70ef424c0c7f6f0ee6fa166d9f0fc977201db",
+  "sources": {
+    "README.md": {
+      "sha256": "310aa3c48706a1cfd462e263d2e70ef424c0c7f6f0ee6fa166d9f0fc977201db"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ s : ℂ, riemannZeta s = 0 →\n    (¬ ∃ n : ℕ, s = -2 * ((n : ℂ) + 1)) →\n    s ≠ 1 →\n    s.re = (1 : ℝ) / 2\n",
+    "state": "preparing",
+    "target_digest": "3cfc4ffd3e0d48dd07d1ef4738585c8ff98c7b1715ba7fd7fa3fccb9c0a9964d"
+  },
+  "target_id": "proposition"
+}

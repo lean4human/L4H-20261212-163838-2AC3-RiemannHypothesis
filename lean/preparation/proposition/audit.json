@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "s = 1 是极点。平凡零点从 −2 开始。目标对其余复数应用零点条件，未另设临界带或高度前件。",
+      "clause": "en-statement",
+      "conclusion": "实部等于二分之一。证明覆盖所有符合前件的零点，否证等价于存在实部异于二分之一的非平凡零点。",
+      "definitions": "函数是 Mathlib 的 riemannZeta。s.re 是 s 的实部，结论右端的 1 与 2 取实数除法。",
+      "dependencies": "冻结文件只导入 Mathlib，使用其复数、实数、自然数强制转换及 riemannZeta。固定参考声明同样使用 Mathlib。",
+      "hypotheses": "前件要求 ζ(s) = 0、s 异于极点 1 且 s 不属于 −2、−4、−6 等负偶整数。",
+      "nonvacuity": "邦别里第 III 节记载了经验证的非平凡零点，例如 van de Lune、te Riele 和 Winter 已验证按正虚部排序的前 15 亿个零点。",
+      "quantifiers": "“Every”与“每个”对应对所有复数 s 的全称量化。定义限定哪些 s 是非平凡零点。",
+      "scope_and_credit": "经典黎曼猜想。1859 年原问属伯恩哈德·黎曼，ζ 表述对照恩里科·邦别里第 I 节。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "亚纯延拓在 s = 1 有一个单极点。Lean 的零点前件显式排除此点。",
+      "clause": "en-zeta-definition",
+      "conclusion": "此定义确定被求零点的函数，实部等式由题面陈述。",
+      "definitions": "在实部大于 1 的半平面，ζ 由绝对收敛的 Dirichlet 级数给出。亚纯延拓对应 Mathlib 的 riemannZeta。",
+      "dependencies": "邦别里第 I 节第 1 页给出级数与延拓。冻结文件通过 import Mathlib 使用已有定义。",
+      "hypotheses": "实部大于 1 是级数的起始定义域。冻结命题的零点量化覆盖复平面。",
+      "nonvacuity": "原半平面非空，例如 s = 2 在其中，定义级数在该点收敛。",
+      "quantifiers": "级数对从 1 开始的正整数 n 求和。此句识别整个复变量 ζ 函数。",
+      "scope_and_credit": "这里使用黎曼 ζ 函数。所引 Lean 对照来自 Mathlib 与 Formal Conjectures。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 0、1、2 分别排除 −2、−4、−6。0 不在排除序列中，仍依 ζ(s) = 0 判定。s = 1 由单独前件排除。",
+      "clause": "en-nontrivial-zero",
+      "conclusion": "这三个前件成立时，主命题要求 s 的实部为二分之一。",
+      "definitions": "非平凡零点的三个条件是 ζ(s) = 0、s 异于 1 及 s 不在负偶整数序列中。",
+      "dependencies": "使用 Mathlib 的 riemannZeta 与自然数到复数的转换。固定上游的 RiemannHypothesis 文档给出相同前件。",
+      "hypotheses": "冻结 Lean 将这三个条件写为依次引入的蕴含前件。次序与文字合取等价。",
+      "nonvacuity": "邦别里第 III 节的有限范围验证给出了符合这三个条件的非平凡零点，主命题仍量化全体非平凡零点。",
+      "quantifiers": "s 遍历复数。排除存在自然数 n 使 s = −2(n + 1) 的情形。",
+      "scope_and_credit": "邦别里第 I 节说明负偶整数是平凡零点。复数域里的等式与两种语言所列序列一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "s = 1 是极点。平凡零点从 −2 开始。目标对其余复数应用零点条件，未另设临界带或高度前件。",
+      "clause": "zh-statement",
+      "conclusion": "实部等于二分之一。证明覆盖所有符合前件的零点，否证等价于存在实部异于二分之一的非平凡零点。",
+      "definitions": "函数是 Mathlib 的 riemannZeta。s.re 是 s 的实部，结论右端的 1 与 2 取实数除法。",
+      "dependencies": "冻结文件只导入 Mathlib，使用其复数、实数、自然数强制转换及 riemannZeta。固定参考声明同样使用 Mathlib。",
+      "hypotheses": "前件要求 ζ(s) = 0、s 异于极点 1 且 s 不属于 −2、−4、−6 等负偶整数。",
+      "nonvacuity": "邦别里第 III 节记载了经验证的非平凡零点，例如 van de Lune、te Riele 和 Winter 已验证按正虚部排序的前 15 亿个零点。",
+      "quantifiers": "“Every”与“每个”对应对所有复数 s 的全称量化。定义限定哪些 s 是非平凡零点。",
+      "scope_and_credit": "经典黎曼猜想。1859 年原问属伯恩哈德·黎曼，ζ 表述对照恩里科·邦别里第 I 节。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "亚纯延拓在 s = 1 有一个单极点。Lean 的零点前件显式排除此点。",
+      "clause": "zh-zeta-definition",
+      "conclusion": "此定义确定被求零点的函数，实部等式由题面陈述。",
+      "definitions": "在实部大于 1 的半平面，ζ 由绝对收敛的 Dirichlet 级数给出。亚纯延拓对应 Mathlib 的 riemannZeta。",
+      "dependencies": "邦别里第 I 节第 1 页给出级数与延拓。冻结文件通过 import Mathlib 使用已有定义。",
+      "hypotheses": "实部大于 1 是级数的起始定义域。冻结命题的零点量化覆盖复平面。",
+      "nonvacuity": "原半平面非空，例如 s = 2 在其中，定义级数在该点收敛。",
+      "quantifiers": "级数对从 1 开始的正整数 n 求和。此句识别整个复变量 ζ 函数。",
+      "scope_and_credit": "这里使用黎曼 ζ 函数。所引 Lean 对照来自 Mathlib 与 Formal Conjectures。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 0、1、2 分别排除 −2、−4、−6。0 不在排除序列中，仍依 ζ(s) = 0 判定。s = 1 由单独前件排除。",
+      "clause": "zh-nontrivial-zero",
+      "conclusion": "这三个前件成立时，主命题要求 s 的实部为二分之一。",
+      "definitions": "非平凡零点的三个条件是 ζ(s) = 0、s 异于 1 及 s 不在负偶整数序列中。",
+      "dependencies": "使用 Mathlib 的 riemannZeta 与自然数到复数的转换。固定上游的 RiemannHypothesis 文档给出相同前件。",
+      "hypotheses": "冻结 Lean 将这三个条件写为依次引入的蕴含前件。次序与文字合取等价。",
+      "nonvacuity": "邦别里第 III 节的有限范围验证给出了符合这三个条件的非平凡零点，主命题仍量化全体非平凡零点。",
+      "quantifiers": "s 遍历复数。排除存在自然数 n 使 s = −2(n + 1) 的情形。",
+      "scope_and_credit": "邦别里第 I 节说明负偶整数是平凡零点。复数域里的等式与两种语言所列序列一致。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "35b94468f5be7594ee86983df6c6ee6d92dfb69463489cc6529bc9a115864299",
+  "repository": "lean4human/L4H-20261212-163838-2AC3-RiemannHypothesis",
+  "reviewer_operation": "site-review-iXsJJ4dkSqvbd5_CuKTdHxwwUDV5ZIxhzILwsg84ioA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "黎曼在 1859 年原文提出 ξ 的每个零点都是实数。邦别里第 I 节将 ζ 的全部非平凡零点写作 s = 1/2 + iα，其中 α 是 ξ 的零点。此对应下 Re(s) = 1/2 当且仅当 α 为实数。冻结命题对复数全域量化并应用同一零点判据，因而证明能回答原问的肯定方向，其否定等价于存在一个与 ξ 的非实零点对应的非平凡 ζ 零点。管理回读的 open-question 与 conjecture 保留 1859 年原文的表述。后来的完整 Lean 证明已在同一版管理书目标为 prior-solution。",
+  "source_digest": "310aa3c48706a1cfd462e263d2e70ef424c0c7f6f0ee6fa166d9f0fc977201db",
+  "target_id": "proposition"
+}
