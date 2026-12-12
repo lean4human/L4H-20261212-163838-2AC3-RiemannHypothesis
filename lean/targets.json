@@ -31,8 +31,8 @@
         "locator": "Riemann, November 1859, conjecture that all zeros of the xi function are real, in the paragraph after the zero-counting integral (Wilkins transcription, PDF page 5). Bombieri, official Clay description, Section I, page 1, the paragraph headed “Riemann hypothesis.”",
         "path": "README.md",
         "prior_credit": "Bernhard Riemann formulated the conjecture in 1859. Enrico Bombieri wrote the official Clay problem description. Mathlib and the Formal Conjectures authors supplied the reference Lean statement. Levent Alpöge announced the Lean proof developed with Claude on 20 November 2026. Andrew Sutherland published independent checks of that original release.",
-        "revision": "bbfb8417e999d72e499c538a8e09e82d7d1e1f12",
-        "sha256": "8181d4104a5211daa9d5b68269cb255f47ce7604819da376b208e5f480a767d7"
+        "revision": "e37c91488106ef1c9b14889c4aa9154bffb35e5e",
+        "sha256": "310aa3c48706a1cfd462e263d2e70ef424c0c7f6f0ee6fa166d9f0fc977201db"
       },
       "state": "preparing",
       "target_digest": "3cfc4ffd3e0d48dd07d1ef4738585c8ff98c7b1715ba7fd7fa3fccb9c0a9964d"
